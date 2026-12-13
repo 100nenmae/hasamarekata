@@ -667,7 +667,7 @@
   document.getElementById("btn-x").addEventListener("click", function(){
     if (!currentResult) return;
     var text = currentResult.share;
-    var resultUrl = "https://100nenmae.github.io/hasamarekata/result-" + currentResult.id + ".html";
+    var resultUrl = "https://100nenmae.github.io/hasamarekata/result-" + currentResult.id + "-v2.html";
     var url = "https://x.com/intent/post?text=" + encodeURIComponent(text)
       + "&url=" + encodeURIComponent(resultUrl);
     window.open(url, "_blank", "noopener");
