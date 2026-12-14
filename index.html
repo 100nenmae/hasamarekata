@@ -18,17 +18,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --paper:#fffdf5;
-    --panel:#fffef9;
-    --ink:#1a1a1a;
-    --ink-soft:#4a4238;
-    --bun:#f2a65a;
-    --lettuce:#76b23e;
-    --tomato:#d84315;
-    --cheese:#f9c74f;
-    --cola:#684222;
-    --shadow:6px 6px 0 var(--ink);
-    --shadow-sm:4px 4px 0 var(--ink);
+    --paper:#ffffff;
+    --ink:#222222;
+    --ink-soft:#5b524a;
+    --red:#d8402a;
+    --red-dark:#b93421;
+    --green:#8bc34a;
+    --brown:#7a4a2b;
+    --hairline:#e8e0d8;
+    --tint:#f4f9ec;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -42,234 +40,204 @@
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
   button{font:inherit; min-height:44px; cursor:pointer}
-  .wrap{max-width:700px; margin:0 auto; padding:18px 14px 52px; position:relative}
-  @media(min-width:720px){ .wrap{padding:34px 22px 72px} }
+  button:focus-visible, a:focus-visible{outline:2px solid var(--red); outline-offset:3px}
+  .wrap{max-width:680px; margin:0 auto; padding:20px 20px 56px; position:relative}
+  @media(min-width:720px){ .wrap{padding:40px 24px 80px} }
 
-  /* ---------- 見出しコマ ---------- */
+  /* ---------- 見出し（ロゴ＋タイトル絵） ---------- */
   .band{
-    background:var(--panel);
-    border:3.5px solid var(--ink);
-    border-radius:3px;
-    box-shadow:var(--shadow);
-    padding:24px 20px 22px;
-    position:relative;
-    overflow:hidden;
-    text-align:left;
+    background:var(--paper);
+    padding:8px 0 0;
+    text-align:center;
   }
-  .band-inner{position:relative; z-index:1}
-  h1{
-    margin:0;
-    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
-    font-weight:800;
-    font-size:2rem; line-height:1.35; letter-spacing:.01em;
-  }
-  h1 .hl{background:none; color:inherit}
-  h1 .hl-red{background:none; color:inherit}
-  .band p{margin:14px 0 0; font-size:.95rem; font-weight:700; max-width:34em}
-  @media(min-width:720px){ h1{font-size:2.6rem} }
-  @media(max-width:480px){ h1{font-size:1.72rem} }
-
-  .burger-mark{
-    display:block; margin:18px 0 0 auto;
-    width:96px; height:82px;
-  }
-  @media(min-width:720px){ .burger-mark{width:118px; height:100px; margin-top:-34px} }
-  .title-art{
-    margin:20px 0 2px;
-    border:3.5px solid var(--ink);
-    border-radius:3px;
-    box-shadow:var(--shadow-sm);
-    overflow:hidden;
-    background:#fff;
-    position:relative;
-    z-index:1;
-  }
-  .title-art img{display:block; width:100%; height:auto}
   .logo-art{
-    margin:0 auto 20px;
-    max-width:320px;
-    position:relative;
-    z-index:1;
+    margin:0 auto 26px;
+    max-width:300px;
   }
   .logo-art img{display:block; width:100%; height:auto}
+  h1{
+    margin:0;
+    font-weight:900;
+    font-size:2.1rem; line-height:1.4; letter-spacing:.02em;
+  }
+  h1 .hl{color:var(--brown)}
+  h1 .hl-red{color:var(--red)}
+  /* ロゴの赤・緑・茶を並べた細いバー */
+  .band-inner::after{
+    content:""; display:block;
+    width:96px; height:5px; margin:20px auto 0; border-radius:999px;
+    background:linear-gradient(90deg, var(--red) 0 33.3%, var(--green) 33.3% 66.6%, var(--brown) 66.6% 100%);
+  }
+  .band p{margin:16px auto 0; font-size:.98rem; color:var(--ink-soft); max-width:34em}
+  @media(min-width:720px){ h1{font-size:2.6rem} }
+  @media(max-width:480px){ h1{font-size:1.85rem} }
+  .title-art{
+    margin:10px auto 0 !important;
+    max-width:400px;
+    background:#fff;
+  }
+  .title-art img{display:block; width:100%; height:auto}
 
-  /* ---------- コマ（パネル） ---------- */
+  /* ---------- 各画面：箱で囲わず余白で区切る ---------- */
   .panel{
-    margin-top:26px;
-    background:var(--panel);
-    border:3.5px solid var(--ink);
-    border-radius:3px;
-    box-shadow:var(--shadow);
-    padding:22px 18px 24px;
+    margin-top:28px;
+    background:var(--paper);
+    padding:0;
     position:relative;
   }
-  @media(min-width:720px){ .panel{padding:28px 26px 30px} }
-  .lead{font-size:1rem; margin:0; font-weight:700}
-  .lead strong{background:none; padding:0}
-  .note{font-size:.82rem; color:var(--ink-soft); margin:16px 0 0; font-weight:700}
+  .note{font-size:.82rem; color:var(--ink-soft); margin:16px 0 0}
 
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    border:3px solid var(--ink); border-radius:3px;
-    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
-    text-decoration:none; color:var(--ink);
-    transition:transform .07s ease, box-shadow .07s ease;
+    border:1.5px solid transparent; border-radius:8px;
+    font-weight:700;
+    text-decoration:none;
+    transition:background-color .12s ease, border-color .12s ease, color .12s ease;
     -webkit-tap-highlight-color:transparent;
   }
   .btn-primary{
-    background:var(--paper); color:var(--ink);
-    box-shadow:var(--shadow-sm);
-    font-size:1.2rem; padding:12px 26px; width:100%;
-    letter-spacing:.04em;
+    background:var(--red); color:#fff;
+    font-size:1.15rem; padding:15px 26px; width:100%;
+    letter-spacing:.06em;
   }
-  .btn-primary:hover{transform:translate(-1px,-1px); box-shadow:5px 5px 0 var(--ink)}
-  .btn-primary:active{transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink)}
+  .btn-primary:hover{background:var(--red-dark)}
+  .btn-primary:active{background:var(--red-dark)}
   .btn-secondary{
-    background:var(--paper);
-    box-shadow:var(--shadow-sm);
-    font-size:1.05rem; padding:10px 22px; width:100%;
+    background:#fff; color:var(--brown);
+    border-color:var(--brown);
+    font-size:1.02rem; padding:12px 22px; width:100%;
   }
-  .btn-secondary:hover{transform:translate(-1px,-1px); box-shadow:5px 5px 0 var(--ink)}
-  .btn-secondary:active{transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink)}
-  .start-area{margin-top:24px}
+  .btn-secondary:hover{background:#f7f1ea}
+  .btn-secondary:active{background:#f1e6da}
+  .start-area{max-width:440px; margin:0 auto}
+  #screen-start .note{text-align:center}
 
   /* ---------- 質問 ---------- */
-  .progress-row{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:8px}
-  .q-count{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif; font-size:1rem; white-space:nowrap}
-  .q-count b{font-size:1.7rem; color:var(--ink); padding:0 .08em}
-  .dots{display:flex; gap:5px; padding-bottom:5px}
-  .dot{width:11px; height:11px; border:2.5px solid var(--ink); background:var(--panel); border-radius:1px}
-  .dot.done{background:var(--ink)}
-  .dot.now{background:var(--ink); transform:scale(1.15)}
-  .bar{height:13px; border:3px solid var(--ink); border-radius:2px; overflow:hidden; background:var(--panel); margin-bottom:22px}
-  .bar-fill{height:100%; background:var(--ink); width:0%; transition:width .3s ease}
+  .progress-row{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:10px}
+  .q-count{font-size:.95rem; font-weight:700; color:var(--brown); white-space:nowrap}
+  .q-count b{font-size:1.6rem; color:var(--red); padding:0 .08em}
+  .dots{display:flex; gap:6px; padding-bottom:7px}
+  .dot{width:9px; height:9px; border:1.5px solid var(--brown); background:#fff; border-radius:50%}
+  .dot.done{background:var(--green); border-color:var(--green)}
+  .dot.now{background:var(--red); border-color:var(--red)}
+  .bar{height:6px; border-radius:999px; overflow:hidden; background:#ece7e1; margin-bottom:30px}
+  .bar-fill{height:100%; background:var(--green); width:0%; transition:width .3s ease}
   .q-label{
-    display:inline-block; background:none; color:var(--ink);
-    border:2.5px solid var(--ink);
-    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif; font-size:.9rem;
-    padding:3px 12px 4px; border-radius:2px; margin-bottom:12px;
+    display:inline-block; color:var(--brown);
+    font-size:.85rem; font-weight:700; letter-spacing:.14em;
+    margin-bottom:8px;
   }
   .q-text{
-    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
-    font-size:1.4rem; line-height:1.5; margin:0 0 20px;
+    font-size:1.42rem; font-weight:700; line-height:1.55; margin:0 0 18px;
   }
   @media(min-width:720px){ .q-text{font-size:1.6rem} }
-  .choices{display:grid; gap:14px}
-  /* 選択肢＝吹き出し */
+  /* 選択肢は箱を並べず、罫線と余白で区切る一覧に */
+  .choices{display:grid; border-top:1.5px solid var(--hairline)}
   .choice{
-    position:relative;
-    display:flex; align-items:flex-start; gap:12px; text-align:left; width:100%;
-    background:var(--panel); color:var(--ink);
-    border:3px solid var(--ink); border-radius:16px 16px 16px 3px;
-    padding:14px 15px; font-size:.99rem; font-weight:700; line-height:1.55;
-    box-shadow:4px 4px 0 var(--ink);
-    transition:transform .07s ease, box-shadow .07s ease, background .1s ease;
-    min-height:56px;
+    display:flex; align-items:center; gap:14px; text-align:left; width:100%;
+    background:#fff; color:var(--ink);
+    border:none; border-bottom:1.5px solid var(--hairline); border-radius:0;
+    padding:16px 8px; font-size:.99rem; font-weight:700; line-height:1.55;
+    transition:background-color .12s ease;
+    min-height:60px;
+    -webkit-tap-highlight-color:transparent;
   }
-  .choice::after{
-    content:""; position:absolute; left:22px; bottom:-11px;
-    width:16px; height:16px; background:inherit;
-    border-right:3px solid var(--ink); border-bottom:3px solid var(--ink);
-    transform:rotate(45deg) skew(8deg,8deg);
-    clip-path:polygon(100% 0, 100% 100%, 0 100%);
-  }
-  .choice:hover{background:var(--panel); transform:translate(-1px,-1px); box-shadow:5px 5px 0 var(--ink)}
-  .choice:active{transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink)}
+  .choice:hover{background:var(--tint)}
+  .choice:hover .mark{background:var(--red); border-color:var(--red); color:#fff}
+  .choice:active{background:#eaf3dc}
   .choice .mark{
-    flex:0 0 auto; width:30px; height:30px; border-radius:2px;
-    border:2.5px solid var(--ink); background:var(--paper);
+    flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+    border:1.5px solid var(--brown); background:#fff;
     display:flex; align-items:center; justify-content:center;
-    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif; font-size:.95rem; margin-top:1px; color:var(--ink);
+    font-size:.9rem; font-weight:700; color:var(--brown);
+    transition:background-color .12s ease, border-color .12s ease, color .12s ease;
   }
-  .choice.picked{background:var(--paper); border-width:3.5px}
-  .choice.picked .mark{background:var(--paper)}
+  .choice.picked{background:var(--tint)}
+  .choice.picked .mark{background:var(--red); border-color:var(--red); color:#fff}
   .back-link{
-    margin-top:22px; background:none; border:none; color:var(--ink-soft);
-    font-size:.88rem; font-weight:900; text-decoration:underline; text-underline-offset:3px;
+    margin-top:20px; background:none; border:none; color:var(--brown);
+    font-size:.88rem; font-weight:700; text-decoration:underline; text-underline-offset:3px;
     padding:8px 4px; min-height:40px;
   }
+  .back-link:hover{color:var(--red)}
 
   /* ---------- 結果 ---------- */
-  .result-top{text-align:left; position:relative}
-  .result-kicker{
-    display:inline-block; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif; font-size:1rem; letter-spacing:.06em;
-    border:3px solid var(--ink); padding:3px 14px 4px;
-    background:none; border-radius:2px; margin-bottom:14px;
-    box-shadow:3px 3px 0 var(--ink);
-  }
   .result-frame{
-    margin-top:14px;
-    border:3.5px solid var(--ink); border-radius:3px;
-    background-color:var(--paper);
-    padding:20px 16px 16px;
-    box-shadow:inset 0 0 0 4px var(--panel);
+    padding:6px 0 2px;
     text-align:center;
   }
+  .result-headline-frame{margin:0 0 8px}
+  .result-kicker{
+    display:inline-block; font-size:.9rem; font-weight:700; letter-spacing:.2em;
+    color:var(--brown); margin-bottom:10px;
+  }
   .result-name{
-    font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
-    font-weight:800;
+    font-weight:900;
     font-size:1.55rem; line-height:1.45; margin:0;
   }
-  .result-name .diag-word{font-size:1.05rem; display:block; margin-bottom:4px}
-  .result-name .type-word{
-    display:block; color:var(--ink);
-    font-size:2.15rem; line-height:1.3; margin-top:2px;
+  .result-name .diag-word{
+    font-size:.9rem; font-weight:700; letter-spacing:.2em; color:var(--brown);
+    display:block; margin-bottom:8px;
   }
-  @media(min-width:720px){ .result-name .type-word{font-size:2.7rem} }
-  .r-img{margin:0 0 16px}
+  .result-name .type-word{
+    display:inline-block; color:var(--ink);
+    font-size:2.15rem; line-height:1.35;
+    padding-bottom:8px; border-bottom:5px solid var(--green);
+  }
+  @media(min-width:720px){ .result-name .type-word{font-size:2.6rem} }
+  /* 漫画のコマだけは細い枠線で残す */
+  .r-img{margin:24px 0 0}
   .r-img img{
     display:block; width:100%; height:auto;
-    border:3.5px solid var(--ink); border-radius:3px;
-    box-shadow:var(--shadow-sm); background:#fff;
+    border:1.5px solid var(--ink); border-radius:2px; background:#fff;
   }
-  .result-headline-frame{margin:0 0 16px}
   .result-desc{
-    margin:18px 0 0; font-size:1.02rem; font-weight:700; text-align:left;
-    border-top:3px dashed var(--ink); padding-top:16px;
+    margin:26px 0 0; font-size:1rem; text-align:left;
+    border-top:1.5px solid var(--hairline); padding-top:22px;
   }
   .method{
-    margin-top:20px; text-align:left;
-    background:var(--paper); border:3px solid var(--ink); border-radius:3px;
-    padding:16px; box-shadow:var(--shadow-sm);
+    margin-top:36px; text-align:left;
+    border-top:1.5px solid var(--hairline);
+    padding-top:24px;
   }
-  .method h3{margin:0 0 6px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif; font-weight:700; font-size:.95rem; color:var(--ink-soft)}
-  .method .m-title{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif; font-size:1.35rem; margin:0}
-  .method .m-title span{color:var(--ink)}
-  .method p{margin:6px 0 0; font-size:.97rem; font-weight:700}
+  .method h3{margin:0 0 6px; font-size:.88rem; font-weight:700; letter-spacing:.12em; color:var(--brown)}
+  .method .m-title{font-size:1.4rem; font-weight:900; margin:0; color:var(--red)}
+  .method p{margin:8px 0 0; font-size:.98rem}
   .share-box{
-    margin-top:22px; text-align:left;
-    border:3px solid var(--ink); border-radius:3px; padding:16px;
-    background:var(--panel);
+    margin-top:36px; text-align:left;
+    border-top:1.5px solid var(--hairline);
+    padding-top:24px;
   }
-  .share-box h3{margin:0 0 8px; font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif; font-weight:700; font-size:1rem}
+  .share-box h3{margin:0 0 12px; font-size:.95rem; font-weight:700; letter-spacing:.08em; color:var(--brown)}
   .share-text{
-    margin:0; font-size:.95rem; font-weight:700; line-height:1.6;
-    background:var(--paper); border:2.5px dashed var(--ink); border-radius:2px; padding:12px;
+    margin:0; font-size:.95rem; line-height:1.65;
+    background:#fff; border:1.5px dashed #cbb9a8; border-radius:8px; padding:14px 16px;
     word-break:break-all;
   }
-  .share-actions{margin-top:12px; display:grid; gap:10px}
-  .btn-ink{background:var(--paper); color:var(--ink); box-shadow:var(--shadow-sm); font-size:1.1rem; padding:11px 22px; width:100%}
-  .btn-ink:hover{transform:translate(-1px,-1px); box-shadow:5px 5px 0 var(--ink)}
-  .btn-ink:active{transform:translate(3px,3px); box-shadow:1px 1px 0 var(--ink)}
-  .result-actions{margin-top:14px; display:grid; gap:10px}
+  .share-actions{margin-top:14px; display:grid; gap:10px}
+  .btn-ink{background:#111111; color:#fff; font-size:1.08rem; padding:14px 22px; width:100%}
+  .btn-ink:hover{background:#333333}
+  .btn-ink:active{background:#333333}
+  .result-actions{margin-top:18px; display:grid; gap:10px}
   .hidden{display:none !important}
-  @keyframes pop{0%{transform:scale(.98); opacity:0}100%{transform:scale(1); opacity:1}}
+  @keyframes pop{0%{opacity:0}100%{opacity:1}}
   .pop{animation:pop .2s ease}
   @media (prefers-reduced-motion: reduce){
     .pop{animation:none}
     .bar-fill{transition:none}
-    .btn,.choice{transition:none}
+    .btn,.choice,.choice .mark{transition:none}
   }
-  footer{margin-top:30px; text-align:left; border-top:3px solid var(--ink); padding-top:14px}
-  footer p{font-size:.82rem; color:var(--ink-soft); margin:0; font-weight:700}
-  footer .series-link{margin-top:6px; font-size:.88rem}
+  footer{margin-top:52px; text-align:left; border-top:1.5px solid var(--hairline); padding-top:22px}
+  footer p{font-size:.82rem; color:var(--ink-soft); margin:0}
+  footer .series-link{margin-top:4px; font-size:.88rem}
+  footer a{color:var(--brown); font-weight:700; text-underline-offset:3px; display:inline-block; padding:6px 4px; min-height:32px}
+  footer a:hover{color:var(--red)}
   footer .follow-btn{
-    background:#0f1419; color:#fff; border-radius:999px;
+    background:#111111; color:#fff; border-radius:6px;
     padding:5px 16px 6px; margin-left:8px; font-size:.82rem;
     text-decoration:none; vertical-align:middle;
   }
-  footer .follow-btn:hover{background:#272c33}
-  footer a{color:var(--ink); font-weight:900; text-underline-offset:3px; display:inline-block; padding:6px 4px; min-height:32px}
+  footer .follow-btn:hover{background:#333333; color:#fff}
 </style>
 </head>
 <body>
@@ -446,8 +414,8 @@
     ]},
     { text:"電車が来た。あなたはどうする？", choices:[
       { text:"思いきり脚を広げてくつろぐ", type:"ashihiroge" },
-      { text:"降りる人を押しのけて乗り込む", type:"sumaho" },
-      { text:"席に座れず舌打ちする", type:"eigakan" },
+      { text:"座席の下にゴミを放置する", type:"fun" },
+      { text:"ガラガラなのにあえて人の隣に座る", type:"toilet" },
       { text:"体調不良を装い、座らせてもらう", type:"renai" }
     ]},
     { text:"トイレに入った。あなたはどうする？", choices:[
@@ -460,7 +428,7 @@
       { text:"バイクをふかし、住宅街を走り回る", type:"bike" },
       { text:"犬の散歩をするが、誰も見ていないのでフンを放置する", type:"fun" },
       { text:"スマホで動画を見ながら歩く", type:"sumaho" },
-      { text:"道路に寝そべってみたくなることがある", type:"ashihiroge" }
+      { text:"散歩しながら考え事をする", type:null }
     ]},
     { text:"映画館で上映がはじまった。あなたはどうする？", choices:[
       { text:"上映中もSNSをチェックする", type:"eigakan" },
@@ -470,7 +438,7 @@
     ]},
     { text:"久々に予定のない休日。あなたはどうする？", choices:[
       { text:"家事はなにもせず二度寝する", type:"fun" },
-      { text:"ナンパするため街に出かける", type:"toilet" },
+      { text:"様々な公共施設に出かけ、立ちションする", type:"toilet" },
       { text:"部屋でひとりカラオケをする", type:"bike" },
       { text:"勘違い男に連絡してハニートラップを仕掛ける", type:"renai" }
     ]},
@@ -595,13 +563,13 @@
   /* 選択肢1つあたりの加点（タイプごとに重み付け）。
      登場回数の少ないタイプほど重くし、出現確率をある程度そろえる。 */
   var WEIGHTS = {
-    sumaho: 0.33,
-    ashihiroge: 0.276,
-    eigakan: 0.276,
+    sumaho: 0.415,
+    ashihiroge: 0.33,
+    eigakan: 0.33,
     renai: 0.415,
-    toilet: 0.574,
+    toilet: 0.415,
     bike: 0.33,
-    fun: 0.574
+    fun: 0.415
   };
 
   function calcResult(){
